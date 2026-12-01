@@ -1,0 +1,65 @@
+# Builds the resume PDF from the private resume repo and deploys the site with it.
+# Runs on every push to main, when the resume repo says it changed, or by hand (Actions tab).
+# The PDF is served at /resume/resume.pdf (the CV link in content/profile.json).
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [resume-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check out the resume (private)
+        uses: actions/checkout@v4
+        with:
+          repository: mahmedken/resume
+          token: ${{ secrets.RESUME_TOKEN }}
+          path: resume-src
+
+      - name: Compile the resume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: resume-src
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/resume
+          rsync -a ./ _site/ \
+            --exclude .git --exclude .github --exclude resume-src --exclude _site \
+            --exclude README.md --exclude serve.py --exclude .gitignore
+          cp resume-src/main.pdf _site/resume/resume.pdf
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
