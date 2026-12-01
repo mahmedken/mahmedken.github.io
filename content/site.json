@@ -1,0 +1,9 @@
+{
+  "sections": [
+    { "id": "about", "nav": "About" },
+    { "id": "news", "nav": "News", "title": "News" },
+    { "id": "publications", "nav": "Publications", "title": "Publications", "otherTitle": "Reports" },
+    { "id": "projects", "nav": "Projects", "title": "Projects" },
+    { "id": "teaching", "nav": "Teaching and mentoring", "navShort": "Teaching", "title": "Teaching and mentoring", "hobbiesTitle": "Outside the lab" }
+  ]
+}

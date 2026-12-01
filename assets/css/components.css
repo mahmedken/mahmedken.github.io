@@ -1,0 +1,146 @@
+/* Pieces shared by several sections: section titles, pills, venue labels, partner
+   logos, thumbnails, and the row (text + margin) that publications and projects use. */
+
+/* ---------- Section titles ---------- */
+
+.sec { padding-top: 68px; }
+.sec__title {
+  margin-bottom: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--display-strong);
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.sec__sub {
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-weight: var(--display-medium);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Pills: links and buttons with a rounded outline ---------- */
+
+.pills { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  min-height: 27px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.25px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.pill svg { width: 13px; height: 13px; }
+.pill:hover, .pill[aria-expanded="true"] { background: var(--primary); color: #fff; text-decoration: none; }
+.pill--solid { background: var(--primary); color: #fff; }
+.pill--solid:hover { background: var(--ink); border-color: var(--ink); }
+
+/* ---------- Venue tags, labels and partner logos ---------- */
+
+/* Venue tag: the venue filled in its category's color, the year outlined in it. */
+.vtag {
+  --c: var(--cat-conference);
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.25px solid var(--c);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.vtag--journal { --c: var(--cat-journal); }
+.vtag--workshop { --c: var(--cat-workshop); }
+.vtag__name { padding: 5px 7px 5px 10px; background: var(--c); color: #fff; font-weight: 650; letter-spacing: 0.05em; }
+.vtag__year { padding: 5px 10px 5px 7px; color: var(--c); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.venue {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.logos { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.logo { display: block; width: auto; max-width: 100%; height: 20px; }
+.logo--tall { height: 30px; }                     /* two-line lockups */
+.logo--chip { height: 26px; border-radius: 3px; } /* logos on their own dark background */
+
+/* ---------- Thumbnails ---------- */
+
+.thumb {
+  flex: none;
+  width: 136px;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  background: #fff;
+  transition: transform 260ms ease;
+}
+.thumb--contain { object-fit: contain; padding: 4px; }
+.thumb--cover { object-fit: cover; }
+.thumb--wide { width: 168px; aspect-ratio: 4 / 3; object-position: 50% 0; }
+/* No image: the title on a navy card. */
+.thumb--text {
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.05;
+}
+
+/* ---------- Rows: thumbnail and text, with notes in the margin ---------- */
+
+.row { padding: 20px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 20px; }
+.row__main { display: flex; gap: 20px; align-items: flex-start; min-width: 0; }
+.row__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.row__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-medium);
+  font-size: 1.075rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.row__margin { padding-top: 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.row:hover .thumb { transform: translateY(-2px); }
+
+/* ---------- Dated lists: news and teaching ---------- */
+
+.dated { max-width: var(--main); }
+.dated li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dated__date {
+  padding-top: 1px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .row__main { flex-direction: column; gap: 14px; }
+  .thumb, .thumb--wide { width: 100%; max-width: 320px; }
+  .row__margin { flex-direction: row; align-items: center; padding-top: 14px; }
+  .row__margin:empty { display: none; }
+  .dated li { grid-template-columns: minmax(0, 1fr); }
+}

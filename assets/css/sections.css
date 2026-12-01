@@ -1,0 +1,194 @@
+/* One block per section, in page order. Shared pieces are in components.css. */
+
+/* ---------- About (hero) ---------- */
+
+.hero { padding-top: 56px; }
+
+/* Headshot, then the name beside it. */
+.hero__top { display: flex; align-items: center; gap: 30px; }
+.hero__photo { flex: none; padding: 10px 12px 8px 10px; }
+.photo-frame { position: relative; width: var(--photo); aspect-ratio: 1; }
+.photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+/* No headshot yet: initials in the circle. */
+.photo--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hl);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: calc(var(--photo) * 0.33);
+  letter-spacing: -0.03em;
+}
+/* The pen loop around the photo, a little off true. */
+.photo-frame .ring { inset: -13px -15px -11px -12px; transform: rotate(-14deg); }
+.photo-frame .ring path { stroke-width: 1.8; transition-duration: 1100ms; transition-delay: 500ms; }
+
+/* The column shrinks to the Latin name, so the Arabic ends where the Latin name ends. */
+.names { display: flex; flex-direction: column; }
+.name {
+  font-family: var(--font-display);
+  font-weight: var(--display-strong);
+  font-size: clamp(1.85rem, 2.9vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.arabic--hero {
+  align-self: flex-end;
+  margin-top: 4px;
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  line-height: 1.5;
+}
+
+.hero__body { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--ink); }
+.bio { display: flex; flex-direction: column; gap: 11px; }
+/* Contact pills: shown here only once the rail has become a top bar. */
+.hero__links { display: none; margin-top: 18px; flex-wrap: wrap; gap: 6px; }
+
+/* A claim in the bio: links to its evidence, which also shows in the margin. */
+.claim, .claim:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.claim {
+  border-radius: 1px;
+  background: linear-gradient(var(--hl), var(--hl)) 0 88% / 0% 46% no-repeat;
+  transition: background-size 520ms var(--ease-move), text-decoration-color 300ms ease;
+}
+.claim.is-active, .claim:hover { text-decoration-color: var(--accent); }
+.claim.is-active { background-size: 100% 46%; }
+.claim:focus-visible { outline-offset: 2px; }
+
+/* ---------- Evidence card (margin of the about section) ---------- */
+
+.hero__margin { padding-top: 4px; }
+.evidence { display: flex; flex-direction: column; }
+.evidence__media {
+  display: block;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+.evidence__img { width: 100%; height: 100%; }
+.evidence__img--contain { object-fit: contain; padding: 5px; }
+.evidence__img--cover { object-fit: cover; object-position: 50% 0; }
+.evidence__cover {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+.evidence__meta { margin-top: 10px; min-height: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.evidence__meta .logo { height: 18px; }
+.evidence__meta .logo--tall { height: 26px; }
+.evidence__meta .logo--chip { height: 22px; }
+.evidence__title {
+  margin-top: 6px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--display-medium);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.evidence__title:hover { color: var(--primary); }
+.evidence.is-new > * { animation: settle 420ms ease both; }
+@keyframes settle { from { opacity: 0; transform: translateY(4px); } }
+
+/* ---------- Publications ---------- */
+
+.pub__authors { font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.pub__authors strong { color: var(--ink); font-weight: 650; }
+.pub__venue { font-size: 0.84rem; line-height: 1.45; color: var(--ink-2); }
+.bibtex {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Projects ---------- */
+
+.project__context { font-size: 0.84rem; color: var(--ink-2); }
+.project__link { margin-top: 4px; font-size: 0.85rem; font-weight: 600; }
+
+/* ---------- Teaching and mentoring, then outside the lab ---------- */
+
+/* One group per role ("Research supervisor, Massive Data Institute"), its terms listed under it.
+   A rule between roles; none under the headings or between entries. */
+.teaching { max-width: var(--main); }
+.tgroup { margin-top: 14px; }
+.tgroup + .tgroup { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.teaching .dated li { padding: 5px 0; border-bottom: 0; }
+.tgroup__role {
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-weight: var(--display-medium);
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+}
+.tgroup__place { color: var(--ink-2); }
+.teaching li { grid-template-columns: 9rem minmax(0, 1fr); } /* room for "Summer 2024–2025" */
+.teaching__title { display: block; font-weight: 650; }
+.teaching__title a { color: inherit; }
+.teaching__detail { display: block; font-size: 0.875rem; color: var(--ink-2); }
+.teaching__text { margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); }
+
+.hobbies {
+  max-width: var(--main);
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+}
+.hobbies li { display: flex; gap: 12px; }
+.hobby__icon { flex: none; padding-top: 2px; color: var(--primary); }
+.hobby__icon svg { width: 22px; height: 22px; }
+.hobbies strong { display: block; font-weight: 650; }
+.hobby__text { font-size: 0.875rem; color: var(--ink-2); }
+
+/* ---------- Footer: signed in ink ---------- */
+
+.foot {
+  margin-top: 80px;
+  padding: 18px 0 72px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+.arabic--sign { font-size: 1.45rem; line-height: 1.6; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1200px) {
+  .hero__links { display: flex; }
+}
+
+@media (max-width: 860px) {
+  .hero { padding-top: 36px; }
+  .hero__top { gap: 18px; }
+  .hero__photo { padding: 8px 10px 6px 8px; }
+  .hero__margin { margin-top: 26px; max-width: 280px; }
+  .teaching li { grid-template-columns: minmax(0, 1fr); }
+  .hobbies { grid-template-columns: minmax(0, 1fr); }
+  .foot { flex-direction: column-reverse; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .claim { transition: none; }
+  .evidence.is-new > * { animation: none; }
+}

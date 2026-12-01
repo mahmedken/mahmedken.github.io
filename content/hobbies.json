@@ -1,0 +1,6 @@
+[
+  { "icon": "dumbbell", "name": "Lifting" },
+  { "icon": "football", "name": "Soccer" },
+  { "icon": "suitcase", "name": "Traveling" },
+  { "icon": "pan", "name": "Cooking" }
+]

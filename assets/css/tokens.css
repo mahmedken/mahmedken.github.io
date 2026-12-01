@@ -1,0 +1,55 @@
+/* Design tokens: every color, font, size and width the site uses.
+   Change the look here; the other stylesheets only refer to these names.
+
+   Breakpoints (media queries cannot read variables, so they are written out where used):
+     1200px  the left rail becomes a bar across the top
+      860px  one column: margin notes move under the text */
+
+:root {
+  /* Palette ("Fiery Ocean"): deep ocean blues for text and anything clickable,
+     one true red for the pen marks. Every neutral is cool: no cream, beige or brown. */
+  --bg: #ffffff;
+  --ink: #000000;         /* body text and headings */
+  --ink-2: #26353f;       /* secondary text: authors, venues, dates */
+  --primary: #003049;     /* links, pills, icons, the Arabic name */
+  --accent: #c1121f;      /* pen circles */
+  --accent-ink: #b0101c;  /* the accent, dark enough for small text */
+  --rule: #d9e5ec;        /* hairlines between rows */
+  --hl: #dcebf4;          /* marker behind the claim being shown */
+
+  /* Venue tags, one color per kind of venue (all readable with white text). */
+  --cat-conference: #003049;
+  --cat-journal: #780000;
+  --cat-workshop: #3d6f8e;
+
+  /* Type. The families are loaded in index.html. */
+  --font-display: "Zilla Slab", Georgia, serif;
+  --display-strong: 600;  /* name and section titles */
+  --display-medium: 500;  /* paper, project and role titles */
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* BibTeX only */
+  --font-arabic: "Qahiri", serif;
+  --text-size: 0.9375rem; /* 15px */
+
+  /* Widths: rail | gap | text column | gap | margin column */
+  --rail: 160px;      /* fits "Teaching and mentoring" on one line */
+  --rail-gap: 40px;   /* rail + gap + content + padding = 1200px, the breakpoint */
+  --main: 720px;
+  --margin: 184px;
+  --gap: 32px;
+  --wide: calc(var(--main) + var(--gap) + var(--margin));
+  --page-pad: 32px;
+  --photo: 156px;
+
+  /* Motion */
+  --ease-pen: cubic-bezier(.6, .05, .3, 1);   /* a pen stroke: quick start, slow finish */
+  --ease-move: cubic-bezier(.5, .1, .2, 1);   /* things sliding into place */
+}
+
+@media (max-width: 860px) {
+  :root {
+    --main: 100%;
+    --page-pad: 18px;
+    --photo: 88px;
+  }
+}

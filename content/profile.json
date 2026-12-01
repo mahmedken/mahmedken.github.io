@@ -1,0 +1,16 @@
+{
+  "name": "Mohamed Ahmed",
+  "nameArabic": "مُحَمَّدْ أَحْمَدْ",
+  "headshot": {
+    "src": "assets/img/profile/hs.jpg",
+    "alt": "Mohamed Ahmed"
+  },
+  "links": [
+    { "label": "Email", "icon": "email", "href": "mailto:ma2323@georgetown.edu" },
+    { "label": "Google Scholar", "icon": "scholar", "href": "https://scholar.google.com/citations?user=Ma1xIV4AAAAJ" },
+    { "label": "GitHub", "icon": "github", "href": "https://github.com/mahmedken" },
+    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/mohamd-ahmed" }
+  ],
+  "cv": { "label": "CV", "href": "https://mahmedken.github.io/resume/resume.pdf" },
+  "lastUpdated": "November 2026"
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "truemedia",
+    "title": "TrueMedia",
+    "context": "Now live, rolling out to select users",
+    "description": "TrueMedia is a tool for detecting deepfake images and false claims, so people can better understand the media and information they come across online. I work on developing and deploying its open models with state-of-the-art performance. We also study how AI-generated and false content spreads on social media and impacts our lives.",
+    "image": "assets/img/projects/truemedia.png",
+    "imageAlt": "",
+    "logos": [
+      { "src": "assets/img/logos/truemedia.png", "alt": "TrueMedia", "style": "chip" }
+    ],
+    "link": null,
+    "button": { "label": "Try TrueMedia", "href": "https://truemedia.georgetown.edu/" }
+  },
+  {
+    "id": "polling",
+    "title": "Breakthrough Polling Project",
+    "context": "With CNN and the University of Michigan, June to November 2024",
+    "description": "With CNN and the University of Michigan, I led the NLP pipeline that analyzed open-ended responses from weekly pre-election polls. We measured stance and sentiment to track how opinions on the presidential candidates shifted around key issues. Our analyses were used in CNN’s pre-election coverage.",
+    "image": "assets/img/projects/polling-sentiment.png",
+    "imageAlt": "Weekly sentiment of what respondents heard about Biden, Trump and Harris, summer 2024",
+    "logos": [
+      { "src": "assets/img/logos/cnn.svg", "alt": "CNN" },
+      { "src": "assets/img/logos/umich.svg", "alt": "University of Michigan" }
+    ],
+    "link": { "label": "Methodology on CNN", "href": "https://www.cnn.com/2024/07/30/politics/the-breakthrough-polling-project-methodology" },
+    "button": null
+  },
+  {
+    "id": "rules-as-code",
+    "title": "AI-Powered Rules as Code",
+    "context": "With the Beeck Center",
+    "description": "Benefits policy manuals are long and hard to read, which slows down how quickly people get benefits. With the Beeck Center, we studied how LLMs can turn policy into code that software can run. We then built a pipeline that turns SNAP policy text into working eligibility-screening web apps.",
+    "image": "assets/img/projects/rules-as-code-cover.png",
+    "imageAlt": "Cover of the AI-Powered Rules as Code report",
+    "logos": [
+      { "src": "assets/img/logos/beeck.png", "alt": "Beeck Center for Social Impact + Innovation" },
+      { "src": "assets/img/logos/mdi.png", "alt": "Georgetown University Massive Data Institute", "style": "tall" }
+    ],
+    "link": null,
+    "button": null
+  }
+]

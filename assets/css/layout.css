@@ -1,0 +1,92 @@
+/* Page frame: the rail on the left, then the content. Inside the content, .split
+   gives a row a text column and a margin column for small notes beside it. */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--wide));
+  column-gap: var(--rail-gap);
+  justify-content: center;
+  padding: 0 var(--page-pad);
+}
+.content { min-width: 0; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--main)) var(--margin);
+  column-gap: var(--gap);
+}
+
+/* ---------- Rail: section list, contact links, CV ---------- */
+
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding-top: 64px;
+}
+.rail__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.rail__nav a { padding: 3px 0; color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+.rail__nav a:hover { text-decoration: none; color: var(--primary); }
+.nav-short { display: none; } /* shown instead of the full label on phones */
+
+/* The pen circle that follows the section in view (see sections/rail.js).
+   Selectors start at .rail__nav so they outrank the general .ring rules in ink.css. */
+.rail__nav .rail__ring {
+  opacity: 0;
+  transition: left 380ms var(--ease-move), top 380ms var(--ease-move),
+    width 380ms var(--ease-move), height 380ms ease, opacity 200ms ease;
+}
+.rail__nav .rail__ring path {
+  stroke-width: 1.7;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 650ms var(--ease-pen) 260ms;
+}
+
+.rail__links { margin-top: 36px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8125rem; }
+.rail__links a { display: inline-flex; align-items: center; gap: 8px; }
+.rail__icon { display: inline-flex; width: 16px; justify-content: center; flex: none; }
+.rail .pill { margin-top: 16px; }
+
+/* ---------- Under 1200px: the rail becomes a bar across the top ---------- */
+
+@media (max-width: 1200px) {
+  .layout {
+    display: block;
+    max-width: calc(var(--wide) + 2 * var(--page-pad));
+    margin: 0 auto;
+  }
+  .rail {
+    z-index: 20;
+    margin: 0 calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad);
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .rail__nav { flex-direction: row; gap: 24px; padding: 12px 0; overflow-x: auto; scrollbar-width: none; }
+  .rail__nav a { white-space: nowrap; }
+  /* Contact links and the CV move into the about section (.hero__links). */
+  .rail__links, .rail > .pill { display: none; }
+}
+
+/* ---------- Under 860px: one column ---------- */
+
+@media (max-width: 860px) {
+  /* Spread the labels across the width; the side padding leaves room for the pen circle,
+     so the bar only scrolls on very narrow screens. */
+  .rail__nav { gap: 12px; justify-content: space-between; margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+  .rail__nav .nav-short { display: inline; }
+  .rail__nav a:has(.nav-short) .nav-full { display: none; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__nav .rail__ring { transition: none; }
+}

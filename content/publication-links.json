@@ -1,0 +1,9 @@
+{
+  "ahmed2027factcheck": {"pdf": "", "code": "https://github.com/GU-DataLab/afc-plan-adapt", "thumbnail": "assets/img/publications/thumbs/wsdm-afc-diagram.png"},
+  "ahmed2026stance": {"pdf": "", "code": "https://github.com/GU-DataLab/emerging-claim-stance-detection", "thumbnail": "assets/img/publications/thumbs/cikm-tsne.png"},
+  "singh2026policy2code": {"pdf": "", "code": "https://github.com/georgetown-mdi/policy2code", "thumbnail": "assets/img/publications/thumbs/egov-design.png"},
+  "ahmed2026tiktok": {"pdf": "", "code": "", "thumbnail": "assets/img/publications/thumbs/icdata-hist.png"},
+  "marahrens2025displacement": {"pdf": "", "code": "", "thumbnail": "assets/img/publications/thumbs/epj-heatmap.png"},
+  "baucom2025firearm": {"pdf": "", "code": "", "thumbnail": "assets/img/publications/thumbs/geo_CCW.png"},
+  "kennan2025rulesascode": {"pdf": "", "code": "", "thumbnail": "assets/img/publications/thumbs/rac-experiment1.png", "thumbnailFit": "cover"}
+}
