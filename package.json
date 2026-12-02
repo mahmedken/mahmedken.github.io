@@ -1,0 +1,12 @@
+{
+  "name": "mahmedken.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the site. The site itself needs none of this; see scripts/prerender.js.",
+  "scripts": {
+    "prerender": "node scripts/prerender.js"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.15"
+  }
+}

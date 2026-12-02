@@ -21,4 +21,5 @@ assets/css/   styles (colors and fonts in tokens.css)
 assets/js/    code that builds the page
 index.html    page shell
 serve.py      local server
+scripts/      prerender.js: saves the built page into index.html at deploy
 ```
