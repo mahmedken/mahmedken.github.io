@@ -5,5 +5,3 @@ Many of my projects are collaborations that bring my research into practice. I'v
 Recently, I've been thinking about how to make LLMs more reliable across domains, as they become part of many of the systems we rely on to make decisions.
 
 Before Georgetown, I received my bachelor's degree in Communications and Information Engineering from the University of Science and Technology at Zewail City.
-
-When I'm not in the lab, I enjoy lifting, soccer, traveling, and cooking.
