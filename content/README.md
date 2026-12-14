@@ -11,6 +11,6 @@ Edit a file and refresh to see the change. Text fields support `[link](url)`, `*
   - `note = {To appear}` gets circled.
   - `peerreviewed = {no}` moves the paper under Reports.
   The DOI and "Read online" buttons come from `doi` and `url`.
-- **`publication-links.json`:** keyed by BibTeX key. Use it for the PDF, code and thumbnail. `""` hides a field. Optional: `thumbnailFit: "cover"` and `thumbnailPosition`.
+- **`publication-links.json`:** keyed by BibTeX key. Use it for the PDF, code and thumbnail. Paper PDFs go in `papers/` (`"pdf": "papers/<key>.pdf"`). `""` hides a field. Optional: `thumbnailFit: "cover"` and `thumbnailPosition`.
 - **`projects.json`:** `id` sets the anchor (`#proj-<id>`) and is what bio claims point to. `button` is circled in red, while `link` is plain. Each logo in `logos` takes `style`: `"chip"` for a logo on its own dark background, `"tall"` for a two-line lockup.
 - **`hobbies.json`:** `icon` is a key in `assets/js/lib/icons.js`.

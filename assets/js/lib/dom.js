@@ -41,7 +41,12 @@ export function isExternal(href) {
   return /^https?:\/\//.test(href);
 }
 
-/** Attributes for a link: external links open in a new tab safely. */
+/** True for links to a PDF, which open in a new tab to read there rather than download. */
+export function isPdf(href) {
+  return /\.pdf(?:[?#].*)?$/i.test(href);
+}
+
+/** Attributes for a link: external links and PDFs open in a new tab safely. */
 export function linkAttrs(href) {
-  return isExternal(href) ? { href, target: '_blank', rel: 'noopener' } : { href };
+  return isExternal(href) || isPdf(href) ? { href, target: '_blank', rel: 'noopener' } : { href };
 }

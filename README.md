@@ -16,6 +16,7 @@ Everything on the page comes from `content/`. Edit a file, save, refresh. Detail
 
 ```
 content/      text, publications, projects, teaching (edit these)
+papers/       paper PDFs, linked from content/publication-links.json
 assets/img/   photos, logos, thumbnails
 assets/css/   styles (colors and fonts in tokens.css)
 assets/js/    code that builds the page
